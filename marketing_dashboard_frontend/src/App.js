@@ -1,47 +1,35 @@
-import React, { useState, useEffect } from 'react';
-import logo from './logo.svg';
+import React, { useEffect } from 'react';
 import './App.css';
+import AppRouter from './AppRouter';
+import { AuthProvider } from './context/AuthContext';
+import { theme } from './theme';
 
 // PUBLIC_INTERFACE
 function App() {
-  const [theme, setTheme] = useState('light');
-
-  // Effect to apply theme to document element
+  // Initialize CSS variables for theme colors
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  // PUBLIC_INTERFACE
-  const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
-  };
+    const root = document.documentElement;
+    root.style.setProperty('--color-primary', theme.colors.primary);
+    root.style.setProperty('--color-secondary', theme.colors.secondary);
+    root.style.setProperty('--color-accent', theme.colors.accent);
+    root.style.setProperty('--color-bg', theme.colors.bg);
+    root.style.setProperty('--color-bg-soft', theme.colors.bgSoft);
+    root.style.setProperty('--color-text', theme.colors.text);
+    root.style.setProperty('--color-text-soft', theme.colors.textSoft);
+    root.style.setProperty('--color-border', theme.colors.border);
+    root.style.setProperty('--radius-sm', theme.radius.sm);
+    root.style.setProperty('--radius-md', theme.radius.md);
+    root.style.setProperty('--radius-lg', theme.radius.lg);
+    root.style.setProperty('--shadow-sm', theme.shadow.sm);
+    root.style.setProperty('--shadow-md', theme.shadow.md);
+    root.style.setProperty('--shadow-lg', theme.shadow.lg);
+  }, []);
 
   return (
     <div className="App">
-      <header className="App-header">
-        <button 
-          className="theme-toggle" 
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        >
-          {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
-        </button>
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <p>
-          Current theme: <strong>{theme}</strong>
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <AuthProvider>
+        <AppRouter />
+      </AuthProvider>
     </div>
   );
 }
